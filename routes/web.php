@@ -1,8 +1,7 @@
 <?php
 
-use App\Mail\PaymentEmail;
+use App\Jobs\PaymentJob;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -14,6 +13,6 @@ Route::get('/', function () {
 Route::get('/payment', function () {
 
     $user = Auth::user();
-
-    Mail::to($user->email, $user->name)->send(new PaymentEmail($user));
+    
+    PaymentJob::dispatch($user)->delay(now()->addSeconds(15));
 });
