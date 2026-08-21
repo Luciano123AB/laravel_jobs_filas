@@ -14,5 +14,5 @@ Route::get('/payment', function () {
 
     $user = Auth::user();
     
-    PaymentJob::dispatch($user)->delay(now()->addSeconds(15));
+    PaymentJob::dispatch($user)->delay(now()->addSeconds(10))->onQueue('payments');
 });
